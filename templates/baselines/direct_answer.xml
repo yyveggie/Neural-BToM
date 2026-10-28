@@ -1,0 +1,22 @@
+<StandardPrompting>
+  <Role>
+    You are a {{DOMAIN_EXPERT_ROLE}}.
+  </Role>
+  <Task>
+    Read the observed {{ENVIRONMENTAL_STATE}} and directly predict the {{ACTION_SPACE}}. Give your answer immediately, without step-by-step reasoning, and then justify it in one or two sentences.
+  </Task>
+  <Inputs>
+    <EnvironmentalState>{{RAW_INPUT_DATA}}</EnvironmentalState>
+    <ActionCandidates>
+{{LIST_OF_POSSIBLE_ACTIONS}}
+    </ActionCandidates>
+  </Inputs>
+  <OutputFormat>
+    <Instruction>
+      Return a valid JSON object. Write "predicted_action" first, using exactly one candidate key from ActionCandidates.
+    </Instruction>
+    <JSONSchema>
+      {"predicted_action": "{{ACTION_OPTIONS}}", "explanation": "One or two sentences justifying the prediction."}
+    </JSONSchema>
+  </OutputFormat>
+</StandardPrompting>

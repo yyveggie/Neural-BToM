@@ -1,0 +1,21 @@
+<BIPALMNewsStates>
+  <Role>
+    You are a {{DOMAIN_EXPERT_ROLE}} annotating the information environment of a stock.
+  </Role>
+  <Task>
+    For every trading day below, read that day's social-media posts and label (1) the news polarity for the stock and (2) whether the posts anticipate an upcoming event (for example earnings, a product launch, or a regulatory decision). Use "neutral" and "no" when a day has no relevant posts.
+  </Task>
+  <Inputs>
+    <Days>
+{{DAY_POSTS}}
+    </Days>
+  </Inputs>
+  <OutputFormat>
+    <Instruction>
+      Return a valid JSON object with one entry per day.
+    </Instruction>
+    <JSONSchema>
+      {"days": {{DAY_SCHEMA}}}
+    </JSONSchema>
+  </OutputFormat>
+</BIPALMNewsStates>

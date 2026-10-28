@@ -1,0 +1,8 @@
+<AnswerFollowUp>
+  <Instruction>
+    Your JSON object has no "predicted_action". Based on your reasoning above, return a valid JSON object with "predicted_action" set to exactly one candidate key from ActionCandidates.
+  </Instruction>
+  <JSONSchema>
+    {"predicted_action": "{{ACTION_OPTIONS}}"}
+  </JSONSchema>
+</AnswerFollowUp>

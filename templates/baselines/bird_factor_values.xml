@@ -1,0 +1,21 @@
+<BIRDFactorVocabulary>
+  <Role>
+    You are a {{DOMAIN_EXPERT_ROLE}} helping to build a Bayesian factor model.
+  </Role>
+  <Task>
+    The model predicts the {{ACTION_SPACE}} from a {{ENVIRONMENTAL_STATE}}. For every factor listed in Factors, propose between two and four mutually exclusive, collectively exhaustive discrete values that an analyst could read off such an input. Values must be short, generic, and must not mention any specific entity, date, or number.
+  </Task>
+  <Inputs>
+    <Factors>
+{{FACTOR_LIST}}
+    </Factors>
+  </Inputs>
+  <OutputFormat>
+    <Instruction>
+      Return a valid JSON object with one entry per factor. Use between two and four value slots per factor and leave unused slots as empty strings.
+    </Instruction>
+    <JSONSchema>
+      {{VALUE_SCHEMA}}
+    </JSONSchema>
+  </OutputFormat>
+</BIRDFactorVocabulary>

@@ -1,0 +1,22 @@
+<StandardPrompting>
+  <Role>
+    You are a {{DOMAIN_EXPERT_ROLE}}.
+  </Role>
+  <Task>
+    Read the observed {{ENVIRONMENTAL_STATE}} and directly predict the {{ACTION_SPACE}}. Give your answer immediately, without step-by-step reasoning, state how probable you consider each candidate, and then justify the answer in one or two sentences.
+  </Task>
+  <Inputs>
+    <EnvironmentalState>{{RAW_INPUT_DATA}}</EnvironmentalState>
+    <ActionCandidates>
+{{LIST_OF_POSSIBLE_ACTIONS}}
+    </ActionCandidates>
+  </Inputs>
+  <OutputFormat>
+    <Instruction>
+      Return a valid JSON object. Write "predicted_action" first, using exactly one candidate key from ActionCandidates. "action_distribution" maps every candidate key to a probability between 0.0 and 1.0; the probabilities must sum to 1.0.
+    </Instruction>
+    <JSONSchema>
+      {"predicted_action": "{{ACTION_OPTIONS}}", "action_distribution": {{ACTION_DISTRIBUTION_SCHEMA}}, "explanation": "One or two sentences justifying the prediction."}
+    </JSONSchema>
+  </OutputFormat>
+</StandardPrompting>

@@ -1,0 +1,98 @@
+{
+  "api": {
+    "active_llm_provider": "openai",
+    "providers": {
+      "openai": {
+        "api_key": "",
+        "api_key_env": "OPENAI_API_KEY",
+        "base_url": "",
+        "llm_model_default": "gpt-4o-2024-11-20",
+        "supports_logprobs": true,
+        "supports_seed": true,
+        "supports_json_mode": true
+      },
+      "grok": {
+        "api_key": "",
+        "base_url": "https://api.x.ai/v1",
+        "llm_model_default": "grok-3-beta"
+      },
+      "gemini": {
+        "api_key": "",
+        "api_key_env": "GEMINI_API_KEY",
+        "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+        "llm_model_default": "gemini-2.0-flash",
+        "supports_logprobs": false,
+        "supports_seed": false,
+        "supports_json_mode": false
+      }
+    }
+  },
+  "llm": {
+    "max_retries": 6,
+    "base_delay_seconds": 2.0,
+    "max_delay_seconds": 60.0,
+    "request_timeout_seconds": 60,
+    "max_concurrency": 10
+  },
+  "neural_btom": {
+    "N": 3,
+    "m": 3,
+    "K": 5,
+    "gamma": 0.5,
+    "C_base": 40.0,
+    "lambda": 0.5,
+    "delta": 0.49,
+    "temperature_system1": 1.0,
+    "temperature_system2": 1.0,
+    "temperature_diagnosis": 0.0,
+    "retrieval_top_k": 1,
+    "retrieval_min_similarity": null,
+    "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "node_context": "parents",
+    "prior_source": "logprobs",
+    "json_attempts": 3
+  },
+  "baselines": {
+    "temperature": 0.0,
+    "gemini_provider": "gemini"
+  },
+  "finance": {
+    "datasets": {
+      "ACL18": "StockNet",
+      "CMIN-US": "CMIN_US",
+      "CMIN-CN": "CMIN_CN"
+    },
+    "window_size": 5,
+    "anonymize_entities": true,
+    "mask_dates": true,
+    "max_posts_per_day": null
+  },
+  "psychiatry": {
+    "data_file": "data/mental_illness_data.xlsx",
+    "categories_file": "data/icd10_categories.json",
+    "order_column": null,
+    "test_fraction": 0.2,
+    "split_seed": 2024
+  },
+  "evaluation": {
+    "ece_bins": 10,
+    "bootstrap_resamples": 10000,
+    "significance_level": 0.05,
+    "volatility_window": 20,
+    "volatility_percentile": 80,
+    "volatility_sensitivity_percentiles": [
+      70,
+      90
+    ],
+    "coverage_levels": [
+      1.0,
+      0.5,
+      0.2
+    ],
+    "reliability_min_bin_count": 20
+  },
+  "paths": {
+    "data_dir": "data",
+    "runs_dir": "runs"
+  }
+}

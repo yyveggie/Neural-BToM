@@ -1,0 +1,22 @@
+<ChainOfThoughtPrompting>
+  <Role>
+    You are a {{DOMAIN_EXPERT_ROLE}}.
+  </Role>
+  <Task>
+    Analyze the observed {{ENVIRONMENTAL_STATE}} step by step, weigh the evidence for each candidate, and then predict the {{ACTION_SPACE}}.
+  </Task>
+  <Inputs>
+    <EnvironmentalState>{{RAW_INPUT_DATA}}</EnvironmentalState>
+    <ActionCandidates>
+{{LIST_OF_POSSIBLE_ACTIONS}}
+    </ActionCandidates>
+  </Inputs>
+  <OutputFormat>
+    <Instruction>
+      Return a valid JSON object. Write "reasoning" first, then "predicted_action" using exactly one candidate key from ActionCandidates.
+    </Instruction>
+    <JSONSchema>
+      {"reasoning": "Think step by step: summarize the key evidence, weigh it, and conclude.", "predicted_action": "{{ACTION_OPTIONS}}"}
+    </JSONSchema>
+  </OutputFormat>
+</ChainOfThoughtPrompting>

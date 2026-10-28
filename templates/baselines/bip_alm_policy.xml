@@ -1,0 +1,25 @@
+<BIPALMPolicyLikelihood>
+  <Role>
+    You are a {{DOMAIN_EXPERT_ROLE}} performing Bayesian inverse planning on the aggregate market participant of one stock.
+  </Role>
+  <Task>
+    Assume the goal-belief hypothesis below is true for the aggregate market participant. For each symbolic market state, estimate the probability that the closing price rises on the trading day that follows the state, given the hypothesis.
+  </Task>
+  <Inputs>
+    <Hypothesis>
+      Goal: {{GOAL}}
+      Belief: {{BELIEF}}
+    </Hypothesis>
+    <States>
+{{STATE_LIST}}
+    </States>
+  </Inputs>
+  <OutputFormat>
+    <Instruction>
+      Return a valid JSON object. "p_up" is a probability between 0.0 and 1.0 for every listed state.
+    </Instruction>
+    <JSONSchema>
+      {"rationale": "One or two sentences on how the hypothesis shapes the expected price action.", "next_day_up_probability": {{STATE_SCHEMA}}}
+    </JSONSchema>
+  </OutputFormat>
+</BIPALMPolicyLikelihood>

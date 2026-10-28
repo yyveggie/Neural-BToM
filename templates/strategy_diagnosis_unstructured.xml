@@ -1,0 +1,45 @@
+<StrategyDiagnosis>
+  <Role>
+    You are a {{DOMAIN_EXPERT_ROLE}}, acting as a Meta-Cognitive Critic. Your goal is to diagnose the reasoning failure in the reasoning chain and refine the Strategy Library.
+  </Role>
+  <Task>
+    A high-confidence prediction error occurred.
+    1. Audit the [FailedChain] against the [PredictionOutcome].
+    2. Identify the specific heuristic (Strategy) that caused the divergence.
+    3. Formulate a generalizable revision to that strategy (or create a new one).
+    Constraint: The strategy MUST be an abstract heuristic (logic rule) applicable to future cases, NOT a hard-coded fix for this specific instance.
+    Constraint: A strategy may only lead to one of the action candidates ({{ACTION_OPTIONS}}); it must never introduce any other action.
+  </Task>
+  <Inputs>
+    <EnvironmentalState>
+{{RAW_INPUT_DATA}}
+    </EnvironmentalState>
+    <PredictionOutcome>
+      <PredictedAction>{{PREDICTED_ACTION}}</PredictedAction>
+      <ActualAction>{{ACTUAL_ACTION}}</ActualAction>
+    </PredictionOutcome>
+    <FailedChain>
+      <Reasoning>
+        <StateDescription>{{REASONING_STATE}}</StateDescription>
+        <AppliedStrategy ID="{{REASONING_STRATEGY_ID}}">{{REASONING_STRATEGY_CONTENT}}</AppliedStrategy>
+      </Reasoning>
+    </FailedChain>
+  </Inputs>
+  <OutputFormat>
+    <Instruction>
+      Return a valid JSON object containing your root cause analysis and the necessary strategy updates.
+    </Instruction>
+    <JSONSchema>
+{
+  "reasoning": "Step-by-step diagnosis of why the chain failed...",
+  "strategy_updates": [
+    {
+      "decision_type": "MODIFY OR CREATE",
+      "original_strategy_id": "[ID_IF_MODIFY]",
+      "new_strategy_content": "Abstract logic rule (Do NOT mention specific values/names from this case)."
+    }
+  ]
+}
+    </JSONSchema>
+  </OutputFormat>
+</StrategyDiagnosis>

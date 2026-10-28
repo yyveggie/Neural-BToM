@@ -1,0 +1,40 @@
+{
+  "description": "Label space of the psychiatric task: the principal (first-listed) item of the discharge diagnosis field '出院诊断' is mapped to an ICD-10 category with the ordered rules below (first match wins). Records whose category is not in 'categories' (or whose diagnosis is empty/unmapped) are excluded. The 10 categories are the 10 most frequent mapped categories in data/mental_illness_data.xlsx; their order fixes the option letters A..J shown to the model. CONFIRM this list against the categories used for the paper before running experiments.",
+  "diagnosis_column": "出院诊断",
+  "rules": [
+    {"code": "F31", "pattern": "双相|躁郁|躁狂"},
+    {"code": "F33", "pattern": "复发性抑郁"},
+    {"code": "F41", "pattern": "混合性焦虑和抑郁|焦虑抑郁混合"},
+    {"code": "F32", "pattern": "抑郁"},
+    {"code": "F41", "pattern": "惊恐|焦虑"},
+    {"code": "F42", "pattern": "强迫"},
+    {"code": "F43", "pattern": "应激|适应障碍|创伤后"},
+    {"code": "F45", "pattern": "躯体形式|躯体化|疑病|躯体症状障碍"},
+    {"code": "F51", "pattern": "睡眠|失眠"},
+    {"code": "F25", "pattern": "分裂情感"},
+    {"code": "F20", "pattern": "精神分裂"},
+    {"code": "F23", "pattern": "急性短暂|急性而短暂|短暂性精神病"},
+    {"code": "F22", "pattern": "妄想性障碍|偏执性精神病|偏执性精神障碍|偏执状态"},
+    {"code": "F29", "pattern": "精神病性障碍|精神病状态|幻觉妄想状态"},
+    {"code": "F50", "pattern": "进食障碍|神经性厌食|神经性贪食|神经性呕吐"},
+    {"code": "F44", "pattern": "癔症|分离"},
+    {"code": "F48", "pattern": "神经衰弱"},
+    {"code": "F40", "pattern": "恐怖"},
+    {"code": "F34", "pattern": "恶劣心境|环性心境"},
+    {"code": "F90-F98", "pattern": "童年|少年|儿童|青少年期|多动|抽动|品行"},
+    {"code": "F10-F19", "pattern": "酒|依赖综合征|物质|戒断"},
+    {"code": "F00-F09", "pattern": "器质性(?!睡眠)|痴呆|谵妄|阿尔茨海默|认知障碍|所致精神障碍"}
+  ],
+  "categories": [
+    {"code": "F20", "name": "Schizophrenia", "name_zh": "精神分裂症"},
+    {"code": "F31", "name": "Bipolar affective disorder", "name_zh": "双相情感障碍"},
+    {"code": "F32", "name": "Depressive episode", "name_zh": "抑郁发作"},
+    {"code": "F33", "name": "Recurrent depressive disorder", "name_zh": "复发性抑郁障碍"},
+    {"code": "F41", "name": "Other anxiety disorders (generalized anxiety, panic, mixed anxiety and depressive disorder)", "name_zh": "其他焦虑障碍"},
+    {"code": "F42", "name": "Obsessive-compulsive disorder", "name_zh": "强迫性障碍"},
+    {"code": "F43", "name": "Reaction to severe stress, and adjustment disorders", "name_zh": "严重应激反应和适应障碍"},
+    {"code": "F45", "name": "Somatoform disorders", "name_zh": "躯体形式障碍"},
+    {"code": "F51", "name": "Nonorganic sleep disorders", "name_zh": "非器质性睡眠障碍"},
+    {"code": "F90-F98", "name": "Behavioural and emotional disorders with onset usually occurring in childhood and adolescence", "name_zh": "通常起病于童年和少年期的行为和情绪障碍"}
+  ]
+}

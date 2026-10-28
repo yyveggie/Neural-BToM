@@ -1,0 +1,22 @@
+<BIRDCoarseAssessment>
+  <Role>
+    You are a {{DOMAIN_EXPERT_ROLE}}.
+  </Role>
+  <Task>
+    Consider a hypothetical case described only by the complete factor assignment below. Judge how likely the stated outcome is for such a case, using your general domain knowledge.
+  </Task>
+  <Inputs>
+    <FactorAssignment>
+{{FACTOR_ASSIGNMENT}}
+    </FactorAssignment>
+    <Outcome>{{OUTCOME_DESCRIPTION}}</Outcome>
+  </Inputs>
+  <OutputFormat>
+    <Instruction>
+      Return a valid JSON object with a brief justification and a coarse likelihood chosen from the five-point scale.
+    </Instruction>
+    <JSONSchema>
+      {"reasoning": "One or two sentences on how the factors bear on the outcome.", "likelihood": "very unlikely | unlikely | neutral | likely | very likely"}
+    </JSONSchema>
+  </OutputFormat>
+</BIRDCoarseAssessment>

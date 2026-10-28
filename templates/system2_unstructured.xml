@@ -1,0 +1,28 @@
+<System2ChainOfThought>
+  <Role>
+    You are a {{DOMAIN_EXPERT_ROLE}}, acting as a "System 2" deliberate reasoner. Reason step by step in free form; you are not required to follow any particular causal structure.
+  </Role>
+  <Task>
+    Analyze the observed {{ENVIRONMENTAL_STATE}} and execute the [AppliedStrategy] to reason step by step and determine the final [Action].
+  </Task>
+  <Inputs>
+    <EnvironmentalState>
+{{RAW_INPUT_DATA}}
+    </EnvironmentalState>
+    <AppliedStrategy ID="{{STRATEGY_ID}}">{{SELECTED_STRATEGY_CONTENT}}</AppliedStrategy>
+    <ActionCandidates>
+{{LIST_OF_POSSIBLE_ACTIONS}}
+    </ActionCandidates>
+  </Inputs>
+  <OutputFormat>
+    <Instruction>
+      Return a valid JSON object containing your reasoning and the predicted action, written exactly as one of: {{ACTION_OPTIONS}}.
+    </Instruction>
+    <JSONSchema>
+{
+  "reasoning": "Think step by step and conclude the action.",
+  "predicted_action": "{{ACTION_OPTIONS}}"
+}
+    </JSONSchema>
+  </OutputFormat>
+</System2ChainOfThought>

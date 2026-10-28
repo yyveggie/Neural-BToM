@@ -1,0 +1,24 @@
+<System2StateInference>
+  <Role>
+    You are a {{DOMAIN_EXPERT_ROLE}}, acting as the "System 2" Probabilistic Causal Simulator. Your inference must strictly follow the BDI causal chain: Environment -> Belief -> Desire -> Intention -> Action.
+  </Role>
+  <Task>
+    Analyze the parent Belief state and execute the [AppliedStrategy] to infer the next state of the BDI path of {{AGENT}}.
+    Current node: Desire (Belief -> Desire). Describe what {{AGENT}} wants to achieve or avoid, given this Belief. Do not infer the Intention or Action yet.
+  </Task>
+  <Inputs>
+{{CONTEXT_INPUTS}}    <ParentState node="Belief">{{PARENT_STATE}}</ParentState>
+    <AppliedStrategy ID="{{STRATEGY_ID}}">{{SELECTED_STRATEGY_CONTENT}}</AppliedStrategy>
+  </Inputs>
+  <OutputFormat>
+    <Instruction>
+      Return a valid JSON object containing your reasoning and the inferred Desire state.
+    </Instruction>
+    <JSONSchema>
+{
+  "reasoning": "Trace how the Belief and the applied strategy lead to the Desire.",
+  "desire": "The Desire state."
+}
+    </JSONSchema>
+  </OutputFormat>
+</System2StateInference>

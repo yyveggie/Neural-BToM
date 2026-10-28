@@ -1,0 +1,26 @@
+<System2StateInference>
+  <Role>
+    You are a {{DOMAIN_EXPERT_ROLE}}, acting as the "System 2" Probabilistic Causal Simulator. Your inference must strictly follow the BDI causal chain: Environment -> Belief -> Desire -> Intention -> Action.
+  </Role>
+  <Task>
+    Analyze the observed {{ENVIRONMENTAL_STATE}} and execute the [AppliedStrategy] to infer the next state of the BDI path of {{AGENT}}.
+    Current node: Belief (Environment -> Belief). Describe what {{AGENT}} believes about the situation, as a specific natural-language hypothesis grounded in the observed evidence. Do not infer the Desire, Intention or Action yet.
+  </Task>
+  <Inputs>
+    <EnvironmentalState>
+{{RAW_INPUT_DATA}}
+    </EnvironmentalState>
+    <AppliedStrategy ID="{{STRATEGY_ID}}">{{SELECTED_STRATEGY_CONTENT}}</AppliedStrategy>
+  </Inputs>
+  <OutputFormat>
+    <Instruction>
+      Return a valid JSON object containing your reasoning and the inferred Belief state.
+    </Instruction>
+    <JSONSchema>
+{
+  "reasoning": "Trace how the evidence and the applied strategy lead to the Belief.",
+  "belief": "The Belief state."
+}
+    </JSONSchema>
+  </OutputFormat>
+</System2StateInference>

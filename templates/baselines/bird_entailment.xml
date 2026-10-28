@@ -1,0 +1,22 @@
+<BIRDEntailment>
+  <Role>
+    You are a {{DOMAIN_EXPERT_ROLE}}.
+  </Role>
+  <Task>
+    Read the observed {{ENVIRONMENTAL_STATE}}. For every factor, select the value that the input clearly supports. Select "unknown" whenever the input does not provide enough evidence for the factor; do not guess.
+  </Task>
+  <Inputs>
+    <EnvironmentalState>{{RAW_INPUT_DATA}}</EnvironmentalState>
+    <Factors>
+{{FACTOR_LIST}}
+    </Factors>
+  </Inputs>
+  <OutputFormat>
+    <Instruction>
+      Return a valid JSON object. In "observations", give exactly one of the listed values (or "unknown") for every factor; in "explanation", briefly cite the evidence behind the observed values.
+    </Instruction>
+    <JSONSchema>
+      {"observations": {{OBSERVATION_SCHEMA}}, "explanation": "Brief evidence for the observed factor values."}
+    </JSONSchema>
+  </OutputFormat>
+</BIRDEntailment>
